@@ -61,10 +61,21 @@ public class Main {
 ### 🤔 Preguntas de Análisis
 
 * Carga Perezosa: ¿Cuándo se ejecuta el constructor de RealImage en el código original vs en el código con Proxy?
+Código original: Se ejecuta inmediatamente en el instante en que se instancia new RealImage("photo.jpg"), cargando el archivo desde disco aunque nunca se llegue a mostrar.
+
+Código con Proxy: El constructor de RealImage se retrasa hasta la primera invocación de image.display() cuando realImage == null, evitando trabajo costoso durante la inicialización.
+
 * Transparencia: ¿El código cliente necesita saber si está trabajando con un Proxy o con el objeto real? ¿Por qué?
+No, porque tanto ProxyImage como RealImage implementan exactamente la misma interfaz (Image). El cliente (Main) manipula una referencia de tipo Image e invoca display() de forma uniforme sin conocer ni depender de la implementación concreta que hay detrás.
+
 * Rendimiento: ¿Qué ventajas de rendimiento ofrece el patrón Proxy en este escenario?
+Reduce el tiempo de arranque de la aplicación, ahorra memoria RAM y evita operaciones costosas de entrada/salida (lectura de disco o red) cuando una imagen no llega a visualizarse, además de reutilizar la instancia ya cargada en memoria en llamadas posteriores sin volver a leer el archivo.
+
 * Control de Acceso: Además de la carga perezosa, ¿qué otros tipos de control podríamos implementar en el Proxy? (Ej: verificación de permisos, logging, cache)
+Se puede agregar control de permisos/autenticación antes de permitir ver el recurso (Proxy de Protección), caché en memoria para múltiples recursos ya solicitados (Proxy de Caché), registro de auditoría o métricas de acceso (Proxy de Logging) y comunicación remota hacia servidores externos (Proxy Remoto).
+
 * Principio SOLID: ¿Qué principio SOLID se aplica aquí al permitir que el Proxy y el RealImage implementen la misma interfaz?
+Se aplica principalmente el Principio de Sustitución de Liskov (LSP), ya que cualquier objeto RealImage puede ser sustituido por un ProxyImage sin alterar el comportamiento esperado por el cliente, junto con el Principio de Inversión de Dependencias (DIP) y el Principio Abierto/Cerrado (OCP) al depender de la abstracción
 
 ### 🧪 Pruebas a Realizar
 
